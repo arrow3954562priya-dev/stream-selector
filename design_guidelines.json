@@ -1,0 +1,199 @@
+{
+  "app_name": "Pathway / Vazhikatti",
+  "personality": "1 iOS-Native Clean",
+  "personality_one_liner": "A structured, highly scannable, and trustworthy guide that balances data density with warm, optimistic energy.",
+  "color": {
+    "light": {
+      "surface": "#FCFBF9",
+      "onSurface": "#1C1A18",
+      "surfaceSecondary": "#F4F2EE",
+      "onSurfaceSecondary": "#383531",
+      "surfaceTertiary": "#EAE7E1",
+      "onSurfaceTertiary": "#54504A",
+      "surfaceInverse": "#262422",
+      "onSurfaceInverse": "#F9F8F6",
+      "brand": "#D45D3C",
+      "brandPrimary": "#D45D3C",
+      "onBrandPrimary": "#FFFFFF",
+      "brandSecondary": "#E88165",
+      "onBrandSecondary": "#FFFFFF",
+      "brandTertiary": "#F9DED6",
+      "onBrandTertiary": "#8F361C",
+      "success": "#327A54",
+      "onSuccess": "#FFFFFF",
+      "warning": "#C78222",
+      "onWarning": "#FFFFFF",
+      "error": "#B83A3A",
+      "onError": "#FFFFFF",
+      "info": "#4A6C7A",
+      "onInfo": "#FFFFFF",
+      "border": "#E5E1DA",
+      "borderStrong": "#C2BCB3",
+      "divider": "#EFEBE4",
+      "muted": "#78736B",
+      "onBrand": "#FFFFFF"
+    },
+    "dark": {
+      "surface": "#181615",
+      "onSurface": "#F7F5F2",
+      "surfaceSecondary": "#24211F",
+      "onSurfaceSecondary": "#DCD7D1",
+      "surfaceTertiary": "#2E2A28",
+      "onSurfaceTertiary": "#A8A39C",
+      "surfaceInverse": "#EAE7E1",
+      "onSurfaceInverse": "#1C1A18",
+      "brand": "#E67353",
+      "brandPrimary": "#E67353",
+      "onBrandPrimary": "#FFFFFF",
+      "brandSecondary": "#F09A81",
+      "onBrandSecondary": "#FFFFFF",
+      "brandTertiary": "#47241A",
+      "onBrandTertiary": "#FADCD4",
+      "success": "#44A873",
+      "onSuccess": "#FFFFFF",
+      "warning": "#E69C30",
+      "onWarning": "#FFFFFF",
+      "error": "#DE5454",
+      "onError": "#FFFFFF",
+      "info": "#6692A3",
+      "onInfo": "#FFFFFF",
+      "border": "#3A3633",
+      "borderStrong": "#5C5652",
+      "divider": "#2A2725",
+      "muted": "#8A847C",
+      "onBrand": "#FFFFFF"
+    }
+  },
+  "typography": {
+    "displayFontFamily": "Plus Jakarta Sans",
+    "textFontFamily": "Plus Jakarta Sans",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous vertical spacing to let data-heavy text breathe. Avoid dense grouping without appropriate padding.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "1",
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": true,
+    "do_s": [
+      "Use glass effect on sticky headers when scrolling long lists of courses.",
+      "Use glass on the bottom tab bar.",
+      "Apply glass overlay over the hero image for the quick 'Browse by +2 Group' floating card."
+    ],
+    "dont_s": [
+      "Never blur the course cards themselves; they must remain high contrast and legible.",
+      "Never use glassmorphism on the AI chat message bubbles."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "haptics": {
+    "button_press": "light",
+    "tab_change": "medium",
+    "category_select": "light",
+    "chat_send": "medium"
+  },
+  "screens": [
+    {
+      "name": "Home",
+      "purpose": "Primary landing showing hero image, quick jump points, and top categories.",
+      "states": {
+        "loading": "Centered spinner",
+        "empty": "N/A",
+        "error": "Error message with Retry button to reload feed."
+      },
+      "layout": "Top safe-area edge-to-edge hero image card with gradient scrim and white text. Beneath the hero, a floating card or row for dual primary actions: 'Browse by +2 Group' and 'AI Counselor'. Below, a 2-column grid of top career categories."
+    },
+    {
+      "name": "Browse / Category Listing",
+      "purpose": "Allow students to filter all 22 categories by their +2 background.",
+      "states": {
+        "loading": "Skeleton grid",
+        "empty": "No categories found for this filter combination (Illustration + Reset Filter CTA)",
+        "error": "Failed to load categories."
+      },
+      "layout": "Sticky top filter row (glass surface) with segmented horizontal scroll for '+2 Groups'. Main content is a vertical list or grid of category cards. Each card uses surfaceSecondary, subtle border, and brandTertiary icon tint."
+    },
+    {
+      "name": "Course List",
+      "purpose": "Data-heavy scannable list of 345+ courses within a selected category.",
+      "states": {
+        "loading": "List skeletons",
+        "empty": "No courses available here right now.",
+        "error": "Failed to load courses."
+      },
+      "layout": "Virtual scrolling list (FlashList recommended). Cards are full-width minus lg padding. Each card shows the course name prominently, a brandTertiary pill for '+2 Background', and a muted tag for 'Admission Route'. Subtle 0.5pt border."
+    },
+    {
+      "name": "Course Detail",
+      "purpose": "Deep dive into a single course's requirements and outcomes.",
+      "states": {
+        "loading": "Skeleton page",
+        "empty": "Course details missing.",
+        "error": "Failed to load details."
+      },
+      "layout": "Clean, editorial reading experience. Large display title, descriptive metadata in cards. A sticky 'Save Course' or 'Share' CTA positioned at the bottom over a glass or gradient fade to keep it in the thumb zone."
+    },
+    {
+      "name": "AI Career Counselor",
+      "purpose": "Interactive chat to guide students through career choices.",
+      "states": {
+        "loading": "Typing indicator (chat bubble with dots)",
+        "empty": "Centered welcome text with 3-4 preset starter prompt chips (e.g., 'What can I do with PCM?', 'Best fields for biology?'). Chips pre-fill the composer instead of auto-sending.",
+        "error": "Message failed to send (inline retry icon)."
+      },
+      "layout": "Typical chat layout. Empty state centered with prompt chips in a flexWrap container. Persistent composer at the bottom wrapped in KeyboardAvoidingView with safe-area padding."
+    }
+  ],
+  "images": {
+    "home_hero": {
+      "url": "https://images.unsplash.com/photo-1576495199011-eb94736d05d6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MjJ8MHwxfHNlYXJjaHwxfHx1bml2ZXJzaXR5JTIwY2FtcHVzJTIwbGlmZXN0eWxlfGVufDB8fHx8MTc5MDY0NjI1N3ww&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1576495199011-eb94736d05d6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MjJ8MHwxfHNlYXJjaHwxfHx1bml2ZXJzaXR5JTIwY2FtcHVzJTIwbGlmZXN0eWxlfGVufDB8fHx8MTc5MDY0NjI1N3ww&ixlib=rb-4.1.0&q=85",
+      "alt": "University campus lifestyle with students walking"
+    },
+    "ai_chat_empty": {
+      "url": "https://images.unsplash.com/photo-1622547748225-3fc4abd2cca0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMHNvZnQlMjAzZCUyMHNoYXBlcyUyMGVkdWNhdGlvbnxlbnwwfHx8fDE3OTA2NDYyNjJ8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Abstract soft 3D shapes indicating AI intelligence"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette tokens. Absolutely no blue, indigo, or purple. Use the Terracotta (#D95D39) as the single primary accent color.",
+    "Implement the gradient scrim overlay (transparent to surfaceInverse) over the home_hero image. Text placed on the image MUST sit in the bottom 30% where the scrim is darkest (opacity >=70%).",
+    "For the data-heavy Course List, use an optimized list component (e.g., FlashList) to ensure 60fps scrolling, and keep card designs lightweight (0.5pt subtle borders, minimal shadows).",
+    "The AI Counselor empty state must contain 3-4 prompt chips that populate the composer when tapped, rather than sending immediately. Keep initial focus on the composer.",
+    "All bottom primary buttons (like in Course Detail) must be sticky, floating above scrollable content, wrapped in safe-area bounds, and placed in the thumb zone.",
+    "Bilingual content (Tamil + English) requires generous line heights. Set text line-height to 1.5x font size for readability.",
+    "Use standard Phosphor icons with consistent weights across all screens. Do not use emojis in the UI."
+  ]
+}
