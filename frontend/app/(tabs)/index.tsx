@@ -105,6 +105,19 @@ export default function Home() {
           </Pressable>
         </View>
 
+        {/* Search */}
+        <Pressable
+          testID="home-search-bar"
+          style={styles.searchBar}
+          onPress={() => {
+            Haptics.selectionAsync();
+            router.push("/search");
+          }}
+        >
+          <Icon name="magnify" size={20} color={colors.muted} />
+          <Text style={styles.searchText}>{t("searchPlaceholder")}</Text>
+        </Pressable>
+
         {/* Categories grid */}
         <Text style={styles.sectionTitle}>{t("topFields")}</Text>
 
@@ -198,6 +211,20 @@ const useStyles = makeStyles((c) => ({
     paddingHorizontal: spacing.lg,
     marginTop: spacing.lg,
   },
+  searchBar: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+    backgroundColor: c.surfaceSecondary,
+    borderWidth: 1,
+    borderColor: c.border,
+    borderRadius: radius.pill,
+    paddingHorizontal: spacing.md,
+    height: 48,
+    marginHorizontal: spacing.lg,
+    marginTop: spacing.md,
+  },
+  searchText: { flex: 1, fontSize: 14, color: c.muted },
   actionCard: {
     flex: 1,
     borderRadius: radius.lg,

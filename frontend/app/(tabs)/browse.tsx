@@ -62,6 +62,17 @@ export default function Browse() {
       <View style={[styles.header, { paddingTop: insets.top + spacing.sm }]}>
         <Text style={styles.headerTitle}>{t("allFields")}</Text>
         <Text style={styles.headerSub}>{t("filterByGroup")}</Text>
+        <Pressable
+          testID="browse-search-bar"
+          style={styles.searchBar}
+          onPress={() => {
+            Haptics.selectionAsync();
+            router.push("/search");
+          }}
+        >
+          <Icon name="magnify" size={18} color={colors.muted} />
+          <Text style={styles.searchText}>{t("searchPlaceholder")}</Text>
+        </Pressable>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -129,6 +140,17 @@ const useStyles = makeStyles((c) => ({
   headerTitle: { fontSize: 26, fontWeight: "800", color: c.onSurface },
   headerSub: { fontSize: 13, color: c.muted, marginTop: 2 },
   chipRow: { marginTop: spacing.md },
+  searchBar: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+    backgroundColor: c.surfaceTertiary,
+    borderRadius: radius.pill,
+    paddingHorizontal: spacing.md,
+    height: 44,
+    marginTop: spacing.md,
+  },
+  searchText: { flex: 1, fontSize: 14, color: c.muted },
   chipRowContent: { gap: spacing.sm, paddingRight: spacing.lg },
   chip: {
     flexShrink: 0,

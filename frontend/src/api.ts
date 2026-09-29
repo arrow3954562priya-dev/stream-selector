@@ -18,7 +18,18 @@ async function postJSON(path: string, body: any) {
   return res.json();
 }
 
-export type Course = { id: string; name: string; bg: string; route: string };
+export type Course = { id: string; name: string; bg: string; route: string; groups?: string[] };
+export type SearchResult = {
+  id: string;
+  name: string;
+  bg: string;
+  route: string;
+  groups: string[];
+  cat_code: string;
+  cat_title_en: string;
+  cat_title_ta: string;
+  cat_icon: string;
+};
 export type Category = {
   code: string;
   icon: string;
@@ -44,6 +55,7 @@ export type Meta = {
   eligibility_key: { key: string; en: string; ta: string }[];
   disclaimer_en: string;
   disclaimer_ta: string;
+  route_glossary: Record<string, { en: string; ta: string }>;
   total_courses: number;
   total_categories: number;
 };
@@ -70,5 +82,21 @@ export function useCategory(code: string, group?: string) {
 export function useCounselor() {
   return useMutation<{ session_id: string; reply: string }, Error, { session_id?: string; message: string }>({
     mutationFn: (body) => postJSON("/counselor/chat", body),
+  });
+}
+
+export function useSearch(query: string) {
+  return useQuery<{ results: SearchResult[] }>({
+    queryKey: ["search", query],
+    queryFn: () => getJSON(`/search?q=${encodeURIComponent(query)}`),
+    enabled: query.trim().length >= 2,
+  });
+}
+
+export function useCourse(id: string) {
+  return useQuery<SearchResult>({
+    queryKey: ["course", id],
+    queryFn: () => getJSON(`/courses/${id}`),
+    enabled: !!id,
   });
 }

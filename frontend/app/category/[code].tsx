@@ -25,7 +25,7 @@ export default function CategoryScreen() {
         Haptics.selectionAsync();
         router.push({
           pathname: "/course",
-          params: { name: item.name, bg: item.bg, route: item.route, cat: title.primary },
+          params: { id: item.id, name: item.name, bg: item.bg, route: item.route, cat: title.primary },
         });
       }}
     >

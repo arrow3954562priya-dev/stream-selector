@@ -49,6 +49,7 @@ async def get_meta():
         "eligibility_key": career_data.ELIGIBILITY_KEY,
         "disclaimer_en": career_data.DISCLAIMER_EN,
         "disclaimer_ta": career_data.DISCLAIMER_TA,
+        "route_glossary": career_data.ROUTE_GLOSSARY,
         "total_courses": career_data.total_course_count(),
         "total_categories": len(career_data.CATEGORIES),
     }
@@ -67,6 +68,52 @@ async def get_category(code: str, group: Optional[str] = None):
     if not cat:
         raise HTTPException(status_code=404, detail="Category not found")
     return cat
+
+
+@api_router.get("/search")
+async def search_courses(q: str = ""):
+    """Instant name search across all 345 courses (also matches category names)."""
+    qn = q.strip().lower()
+    if len(qn) < 2:
+        return {"results": []}
+    results = []
+    for cat in career_data.CATEGORIES:
+        for idx, c in enumerate(cat["courses"]):
+            if qn in c["name"].lower() or qn in cat["title_en"].lower():
+                results.append({
+                    "id": f"{cat['code']}-{idx}",
+                    "name": c["name"],
+                    "bg": c["bg"],
+                    "route": c["route"],
+                    "groups": career_data.course_groups(c["bg"]),
+                    "cat_code": cat["code"],
+                    "cat_title_en": cat["title_en"],
+                    "cat_title_ta": cat["title_ta"],
+                    "cat_icon": cat["icon"],
+                })
+                if len(results) >= 60:
+                    return {"results": results}
+    return {"results": results}
+
+
+@api_router.get("/courses/{course_id}")
+async def get_course(course_id: str):
+    """One course with its eligible +2 groups and category context."""
+    for cat in career_data.CATEGORIES:
+        for idx, c in enumerate(cat["courses"]):
+            if f"{cat['code']}-{idx}" == course_id:
+                return {
+                    "id": course_id,
+                    "name": c["name"],
+                    "bg": c["bg"],
+                    "route": c["route"],
+                    "groups": career_data.course_groups(c["bg"]),
+                    "cat_code": cat["code"],
+                    "cat_title_en": cat["title_en"],
+                    "cat_title_ta": cat["title_ta"],
+                    "cat_icon": cat["icon"],
+                }
+    raise HTTPException(status_code=404, detail="Course not found")
 
 
 # --------------------------------------------------------------------------

@@ -622,6 +622,81 @@ _OPEN_TOKENS = [
     "USUALLY AFTER GRADUATION", "GRADUATE", "ANY DEGREE", "INSTITUTION",
 ]
 
+ALL_GROUP_CODES = ["PCM", "PCB", "CS", "COM", "ARTS"]
+
+# Plain-language explanation for every admission-route token used in the chart.
+ROUTE_GLOSSARY = {
+    "TNEA": {
+        "en": "TNEA — Tamil Nadu Engineering Admissions (Anna University counselling)",
+        "ta": "TNEA — தமிழ்நாடு பொறியியல் சேர்க்கை (அண்ணா பல்கலை கவுன்சிலிங்)",
+    },
+    "TNGASA": {
+        "en": "TNGASA — Tamil Nadu Govt Arts & Science Colleges admission",
+        "ta": "TNGASA — தமிழ்நாடு அரசு கலை & அறிவியல் கல்லூரி சேர்க்கை",
+    },
+    "NEET": {
+        "en": "NEET — national medical entrance exam + counselling",
+        "ta": "NEET — தேசிய மருத்துவ நுழைவுத் தேர்வு + கவுன்சிலிங்",
+    },
+    "NATA": {
+        "en": "NATA — National Aptitude Test in Architecture",
+        "ta": "NATA — தேசிய கட்டிடக்கலை திறனாய்வுத் தேர்வு",
+    },
+    "CLAT": {
+        "en": "CLAT — Common Law Admission Test",
+        "ta": "CLAT — பொது சட்ட நுழைவுத் தேர்வு",
+    },
+    "ICAI": {
+        "en": "ICAI — Chartered Accountancy (Foundation right after +2)",
+        "ta": "ICAI — CA படிப்பு (+2க்குப் பின் Foundation)",
+    },
+    "ICMAI": {"en": "ICMAI — Cost & Management Accountancy", "ta": "ICMAI — CMA படிப்பு"},
+    "ICSI": {"en": "ICSI — Company Secretary course", "ta": "ICSI — நிறுவன செயலாளர் படிப்பு"},
+    "ACCA": {"en": "ACCA — global accounting qualification", "ta": "ACCA — சர்வதேச கணக்கியல் தகுதி"},
+    "CFA INSTITUTE": {
+        "en": "CFA Institute — investment & finance pathway",
+        "ta": "CFA Institute — முதலீடு & நிதிப் பாதை",
+    },
+    "ACTUARIAL EXAMS": {
+        "en": "Actuarial exams — professional papers",
+        "ta": "Actuarial தேர்வுகள் — தொழில்முறைத் தேர்வுகள்",
+    },
+    "DGCA-APPROVED ROUTE": {
+        "en": "DGCA-approved flying / maintenance training route",
+        "ta": "DGCA அங்கீகரிக்கப்பட்ட விமானப் பயிற்சி வழி",
+    },
+    "UNI": {
+        "en": "Direct university admission (merit / institution's own process)",
+        "ta": "பல்கலைக்கழக நேரடி சேர்க்கை (தரவரிசை / சொந்தச் செயல்முறை)",
+    },
+    "ENTRANCE": {"en": "Entrance-exam based admission", "ta": "நுழைவுத் தேர்வு அடிப்படையில் சேர்க்கை"},
+    "PORTFOLIO": {
+        "en": "Portfolio / audition based admission",
+        "ta": "போர்ட்ஃபோலியோ / திறனாய்வு அடிப்படையில் சேர்க்கை",
+    },
+    "STATE": {
+        "en": "State admission process (counselling)",
+        "ta": "மாநில சேர்க்கை செயல்முறை (கவுன்சிலிங்)",
+    },
+    "APPROVED ROUTE": {
+        "en": "Approved admission route — verify with the institution",
+        "ta": "அங்கீகரிக்கப்பட்ட சேர்க்கை வழி — நிறுவனத்திடம் உறுதிசெய்யவும்",
+    },
+    "UNIVERSITY": {"en": "University admission process", "ta": "பல்கலைக்கழக சேர்க்கை செயல்முறை"},
+    "INSTITUTION-SPECIFIC": {
+        "en": "Varies by institution — check the prospectus",
+        "ta": "நிறுவனத்திற்கு ஏற்ப மாறும் — கையேட்டைப் பார்க்கவும்",
+    },
+    "LATER ENTRY": {
+        "en": "Entry after completing the basic degree",
+        "ta": "அடிப்படைப் பட்டத்திற்குப் பிந்தைய சேர்க்கை",
+    },
+    "RULES VARY": {
+        "en": "Rules vary by university — verify",
+        "ta": "விதிகள் பல்கலைக்கழகம் வாரியாக மாறும் — உறுதிசெய்யவும்",
+    },
+}
+
 
 def course_matches_group(group_code: str, bg: str) -> bool:
     """Whether a course (with background string `bg`) is reachable by a +2 group."""
@@ -641,6 +716,11 @@ def course_matches_group(group_code: str, bg: str) -> bool:
     return False
 
 
+def course_groups(bg: str) -> list:
+    """Which +2 groups can reach this course (per the chart's eligibility rules)."""
+    return [g for g in ALL_GROUP_CODES if course_matches_group(g, bg)]
+
+
 def build_categories(group_code: str | None = None):
     """Return categories with per-course match info (optionally filtered by group)."""
     out = []
@@ -655,6 +735,7 @@ def build_categories(group_code: str | None = None):
                 "name": c["name"],
                 "bg": c["bg"],
                 "route": c["route"],
+                "groups": course_groups(c["bg"]),
             })
         if group_code and not courses:
             continue

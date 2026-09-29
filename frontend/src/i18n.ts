@@ -53,6 +53,19 @@ const STRINGS = {
   loadError: { en: "Something went wrong.", ta: "ஏதோ தவறு நடந்தது." },
   retry: { en: "Retry", ta: "மீண்டும் முயற்சி" },
   noCourses: { en: "No courses here right now.", ta: "இப்போது பாடநெறிகள் இல்லை." },
+  search: { en: "Search", ta: "தேடு" },
+  searchPlaceholder: { en: "Search 345+ courses...", ta: "345+ பாடநெறிகளைத் தேடுங்கள்..." },
+  startTyping: {
+    en: "Type at least 2 letters to find courses by name.",
+    ta: "பாடநெறிகளைத் தேட குறைந்தது 2 எழுத்துகளைத் தட்டச்சு செய்யவும்.",
+  },
+  noResults: {
+    en: "No courses found. Try another name.",
+    ta: "பாடநெறிகள் கிடைக்கவில்லை. வேறு பெயரை முயற்சிக்கவும்.",
+  },
+  howToReach: { en: "How to reach this course", ta: "இந்தப் பாடநெறியை அடையும் வழி" },
+  eligibleGroups: { en: "Eligible +2 groups", ta: "தகுதியான +2 பிரிவுகள்" },
+  admissionPath: { en: "Admission path", ta: "சேர்க்கை வழி" },
   poweredNote: {
     en: "Based on the Tamil Nadu +2 Career Decision Chart 2026-27.",
     ta: "தமிழ்நாடு +2 வாழ்க்கைத் தேர்வு அட்டவணை 2026-27 அடிப்படையில்.",

@@ -31,6 +31,7 @@ export default function RootLayout() {
                   <Stack.Screen name="(tabs)" />
                   <Stack.Screen name="category/[code]" />
                   <Stack.Screen name="course" />
+                  <Stack.Screen name="search" />
                   <Stack.Screen name="guided" options={{ presentation: "modal" }} />
                 </Stack>
               </GestureHandlerRootView>

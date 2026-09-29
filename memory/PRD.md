@@ -44,11 +44,15 @@ options for that field are shown. All PDF data must be accommodated.
 - Course detail with eligibility-key expansion, admission route, disclaimer, "Ask Vazhi" CTA.
 - AI Counselor chat (Emergent LLM gpt-5.4) with starter prompt chips + persisted sessions.
 - Settings: Light/Dark/System theme toggle, English/Tamil language toggle, eligibility key, about.
+- Language toggle (EN/தமிழ்) directly on the landing hero.
+- Global course search (`/api/search`, /search screen) reachable from Home and Browse; live
+  debounced results across all 345 courses + category names.
+- Course detail "How to reach this course": eligible +2 group chips (computed per course) and
+  explained admission path (bilingual route glossary for TNEA/NEET/TNGASA/CLAT/NATA/UNI etc.).
 
 ## Backlog / Remaining
-- P1: Save/bookmark favourite courses; search across all 345 courses.
-- P2: Share a course/field; compare two courses side by side.
-- P2: Streaming AI replies (currently single-response).
+- P1: Save/bookmark favourite courses; compare two courses side by side.
+- P2: Share a course/field; streaming AI replies (currently single-response).
 
 ## Next Tasks
-- Optional: add course bookmarking and a global search.
+- Optional: course bookmarking + compare.
