@@ -118,6 +118,25 @@ export default function Home() {
           <Text style={styles.searchText}>{t("searchPlaceholder")}</Text>
         </Pressable>
 
+        {/* Mobile QR quick link */}
+        <Pressable
+          testID="home-mobile-qr-button"
+          style={styles.mobileQrBanner}
+          onPress={() => {
+            Haptics.selectionAsync();
+            router.push("/mobile-qr");
+          }}
+        >
+          <View style={styles.mobileQrIconWrap}>
+            <Icon name="qrcode-scan" size={20} color={colors.onBrandTertiary} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.mobileQrTitle}>{t("testOnMobile")}</Text>
+            <Text style={styles.mobileQrSub} numberOfLines={1}>{t("mobileQrSub")}</Text>
+          </View>
+          <Icon name="chevron-right" size={20} color={colors.muted} />
+        </Pressable>
+
         {/* Categories grid */}
         <Text style={styles.sectionTitle}>{t("topFields")}</Text>
 
@@ -225,6 +244,28 @@ const useStyles = makeStyles((c) => ({
     marginTop: spacing.md,
   },
   searchText: { flex: 1, fontSize: 14, color: c.muted },
+  mobileQrBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.md,
+    backgroundColor: c.surfaceSecondary,
+    borderWidth: 0.5,
+    borderColor: c.border,
+    borderRadius: radius.md,
+    padding: spacing.md,
+    marginHorizontal: spacing.lg,
+    marginTop: spacing.md,
+  },
+  mobileQrIconWrap: {
+    width: 38,
+    height: 38,
+    borderRadius: radius.sm,
+    backgroundColor: c.brandTertiary,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  mobileQrTitle: { fontSize: 14, fontWeight: "700", color: c.onSurface },
+  mobileQrSub: { fontSize: 11, color: c.muted, marginTop: 2 },
   actionCard: {
     flex: 1,
     borderRadius: radius.lg,

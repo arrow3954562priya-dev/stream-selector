@@ -49,10 +49,13 @@ options for that field are shown. All PDF data must be accommodated.
   debounced results across all 345 courses + category names.
 - Course detail "How to reach this course": eligible +2 group chips (computed per course) and
   explained admission path (bilingual route glossary for TNEA/NEET/TNGASA/CLAT/NATA/UNI etc.).
+- Dedicated "Scan to Test on Mobile" (`/mobile-qr`) screen with live Expo Go QR code, mobile browser
+  QR code, one-tap URL copy button, and 3-step instructions for Android & iOS; accessible from both
+  Home and Settings.
 
 ## Backlog / Remaining
 - P1: Save/bookmark favourite courses; compare two courses side by side.
 - P2: Share a course/field; streaming AI replies (currently single-response).
 
 ## Next Tasks
-- Optional: course bookmarking + compare.
+- Finish bookmarking + compare courses side by side.

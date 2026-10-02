@@ -1,0 +1,28 @@
+{
+  "summary": "Frontend QR screen feature tested end-to-end on mobile viewport (390x844). All 6 requested flows PASS: (1) Home 'home-mobile-qr-button' banner visible and navigates to /mobile-qr. (2) Settings 'settings-mobile-qr-button' card visible and navigates to /mobile-qr. (3) /mobile-qr renders QR image, 'tab-expo-go'/'tab-web-browser' tabs, 'copy-qr-link-button', 3 step-by-step instructions, and publish tip. (4) Switching tabs correctly changes badge ('Expo Go Native App' vs 'Direct Web Preview') and URL preview (exp:// vs https://). (5) Copy button changes label to 'Copied to clipboard! ✓' and uses success color. (6) ScreenHeader back and home buttons (header-back-button, header-home-button) properly return to Home. One minor code smell found: hardcoded fallback URL in /app/frontend/app/mobile-qr.tsx line 14 (violates env-only policy but currently non-impacting since EXPO_PUBLIC_BACKEND_URL is set). Non-blocking deprecation warning: React Native 'shadow*' style props on qrWrapper should migrate to 'boxShadow'.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": [
+      {"component": "mobile-qr.tsx qrWrapper", "issue": "Uses deprecated shadow* style props (shadowColor/shadowOffset/shadowOpacity/shadowRadius). React Native web console emits deprecation warning: '\"shadow*\" style props are deprecated. Use \"boxShadow\".' Reference: /app/frontend/app/mobile-qr.tsx:241-245"}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Low priority: remove hardcoded fallback URL in /app/frontend/app/mobile-qr.tsx:14 and rely only on process.env.EXPO_PUBLIC_BACKEND_URL (fail-fast if missing).",
+    "Low priority: migrate qrWrapper shadow* styles to boxShadow to clear React Native web deprecation warning."
+  ],
+  "critical_code_review_comments": [
+    "Hardcoded preview URL fallback in mobile-qr.tsx breaks the env-only rule stated in CRITICAL RULES; replace with throw/empty-string fallback.",
+    "Unused import: `router` imported from expo-router in mobile-qr.tsx but navigation is only done via ScreenHeader; safe to remove."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Mobile QR flow verified against public URL. Deep-link routes used: /mobile-qr, /settings. ScreenHeader exposes testIDs 'header-back-button' and 'header-home-button'. Copy label text is 'Copied to clipboard! ✓'.",
+  "rca_of_issue": "N/A - no bugs reproduced."
+}

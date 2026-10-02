@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { ScrollView, Text, View, Pressable } from "react-native";
 import * as Haptics from "expo-haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -77,6 +78,26 @@ export default function Settings() {
           })}
         </View>
 
+        {/* Mobile Test QR Code */}
+        <Text style={styles.section}>{t("testOnMobile")}</Text>
+        <Pressable
+          testID="settings-mobile-qr-button"
+          style={styles.mobileQrCard}
+          onPress={() => {
+            Haptics.selectionAsync();
+            router.push("/mobile-qr");
+          }}
+        >
+          <View style={styles.mobileQrIconWrap}>
+            <Icon name="qrcode-scan" size={24} color={colors.onBrandTertiary} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.mobileQrTitle}>{t("mobileQrTitle")}</Text>
+            <Text style={styles.mobileQrSub} numberOfLines={2}>{t("mobileQrSub")}</Text>
+          </View>
+          <Icon name="chevron-right" size={22} color={colors.muted} />
+        </Pressable>
+
         {/* Eligibility key */}
         <Text style={styles.section}>{t("eligibilityKey")}</Text>
         <View style={styles.card}>
@@ -136,6 +157,27 @@ const useStyles = makeStyles((c) => ({
   segmentActive: { backgroundColor: c.brandPrimary },
   segmentText: { fontSize: 14, fontWeight: "600", color: c.onSurfaceSecondary },
   segmentTextActive: { color: c.onBrandPrimary },
+
+  mobileQrCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.md,
+    backgroundColor: c.surfaceSecondary,
+    borderRadius: radius.md,
+    borderWidth: 0.5,
+    borderColor: c.border,
+    padding: spacing.md,
+  },
+  mobileQrIconWrap: {
+    width: 48,
+    height: 48,
+    borderRadius: radius.sm,
+    backgroundColor: c.brandTertiary,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  mobileQrTitle: { fontSize: 15, fontWeight: "700", color: c.onSurface },
+  mobileQrSub: { fontSize: 12, color: c.muted, marginTop: 2, lineHeight: 17 },
 
   card: {
     backgroundColor: c.surfaceSecondary,

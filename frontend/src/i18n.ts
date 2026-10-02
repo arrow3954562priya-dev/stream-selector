@@ -66,6 +66,34 @@ const STRINGS = {
   howToReach: { en: "How to reach this course", ta: "இந்தப் பாடநெறியை அடையும் வழி" },
   eligibleGroups: { en: "Eligible +2 groups", ta: "தகுதியான +2 பிரிவுகள்" },
   admissionPath: { en: "Admission path", ta: "சேர்க்கை வழி" },
+  testOnMobile: { en: "Test on Mobile (QR Code)", ta: "மொபைலில் சோதிக்கவும் (QR Code)" },
+  mobileQrTitle: { en: "Scan to Test on Mobile", ta: "மொபைலில் சோதிக்க ஸ்கேன் செய்யவும்" },
+  mobileQrSub: {
+    en: "Open this app instantly on any phone with Expo Go or mobile browser",
+    ta: "Expo Go அல்லது மொபைல் உலாவி மூலம் எந்த போனிலும் இந்த செயலியை உடனடியாகத் திறக்கவும்",
+  },
+  expoGoTab: { en: "Expo Go (Native)", ta: "Expo Go (செயலி)" },
+  browserTab: { en: "Mobile Browser", ta: "மொபைல் உலாவி" },
+  howToUseExpoGo: { en: "How to open with Expo Go", ta: "Expo Go-வில் திறப்பது எப்படி" },
+  step1: {
+    en: "1. Install 'Expo Go' from App Store (iOS) or Google Play (Android).",
+    ta: "1. App Store (iOS) அல்லது Google Play (Android)-ல் இருந்து 'Expo Go' செயலியை நிறுவவும்.",
+  },
+  step2: {
+    en: "2. iPhone: Open Camera app and point at the QR code.\n   Android: Open Expo Go app and tap 'Scan QR code'.",
+    ta: "2. iPhone: கேமராவைத் திறந்து QR குறியீட்டை நோக்கிப் பிடிக்கவும்.\n   Android: Expo Go செயலியைத் திறந்து 'Scan QR code' என்பதைத் தட்டவும்.",
+  },
+  step3: {
+    en: "3. The app will launch with smooth native performance & gestures!",
+    ta: "3. முழு மொபைல் வேகத்துடனும் சைகைகளுடனும் செயலி உடனடியாகத் தொடங்கும்!",
+  },
+  copyExpoUrl: { en: "Copy Expo URL", ta: "Expo முகவரியை நகலெடு" },
+  copyWebUrl: { en: "Copy Web Link", ta: "இணைய முகவரியை நகலெடு" },
+  copied: { en: "Copied to clipboard! ✓", ta: "நகலெடுக்கப்பட்டது! ✓" },
+  publishNote: {
+    en: "Tip: For a permanent app or standalone Android APK, use the 'Publish' button at the top-right of your workspace.",
+    ta: "குறிப்பு: நிரந்தர ஆப் அல்லது Android APK பதிவிறக்கத்திற்கு, உங்கள் திரையின் மேல் வலதுபுறத்தில் உள்ள 'Publish' பொத்தானைப் பயன்படுத்தவும்.",
+  },
   poweredNote: {
     en: "Based on the Tamil Nadu +2 Career Decision Chart 2026-27.",
     ta: "தமிழ்நாடு +2 வாழ்க்கைத் தேர்வு அட்டவணை 2026-27 அடிப்படையில்.",
