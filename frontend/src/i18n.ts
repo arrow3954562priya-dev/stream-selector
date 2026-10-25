@@ -94,9 +94,27 @@ const STRINGS = {
     en: "Tip: For a permanent app or standalone Android APK, use the 'Publish' button at the top-right of your workspace.",
     ta: "குறிப்பு: நிரந்தர ஆப் அல்லது Android APK பதிவிறக்கத்திற்கு, உங்கள் திரையின் மேல் வலதுபுறத்தில் உள்ள 'Publish' பொத்தானைப் பயன்படுத்தவும்.",
   },
+  chooseBoard: { en: "Choose your +2 board", ta: "உங்கள் +2 வாரியத்தைத் தேர்ந்தெடுங்கள்" },
+  chooseBoardSub: {
+    en: "Start with the board you studied in, then pick your stream.",
+    ta: "நீங்கள் படித்த வாரியத்தில் தொடங்கி, உங்கள் பிரிவைத் தேர்ந்தெடுங்கள்.",
+  },
+  streams: { en: "streams", ta: "பிரிவுகள்" },
+  pickStream: { en: "Pick your stream", ta: "உங்கள் பிரிவைத் தேர்ந்தெடுங்கள்" },
+  boardStructure: { en: "How subjects are structured", ta: "பாட அமைப்பு" },
+  authority: { en: "Authority", ta: "அதிகாரம்" },
+  groupCodes: { en: "Group codes", ta: "பிரிவுக் குறியீடுகள்" },
+  coreSubjects: { en: "Core subjects", ta: "முதன்மைப் பாடங்கள்" },
+  tapToRefine: {
+    en: "Tap your subject to see courses for your exact combination.",
+    ta: "உங்கள் சரியான பாடச் சேர்க்கைக்கான படிப்புகளைக் காண உங்கள் பாடத்தைத் தட்டவும்.",
+  },
+  compareBoards: { en: "State Board vs CBSE", ta: "மாநில வாரியம் vs CBSE" },
+  stateBoard: { en: "State Board", ta: "மாநில வாரியம்" },
+  orBrowseGroup: { en: "Or browse by subject group", ta: "அல்லது பாடப் பிரிவின்படி பார்க்க" },
   poweredNote: {
-    en: "Based on the Tamil Nadu +2 Career Decision Chart 2026-27.",
-    ta: "தமிழ்நாடு +2 வாழ்க்கைத் தேர்வு அட்டவணை 2026-27 அடிப்படையில்.",
+    en: "Based on the Tamil Nadu +2 Career Decision Chart 2026-27 and the +2 Streams & Courses Guide (State Board & CBSE).",
+    ta: "தமிழ்நாடு +2 வாழ்க்கைத் தேர்வு அட்டவணை 2026-27 மற்றும் +2 பிரிவுகள் & பாடநெறிகள் வழிகாட்டி (மாநில வாரியம் & CBSE) அடிப்படையில்.",
   },
 } as const;
 

@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from emergentintegrations.llm.chat import LlmChat, UserMessage
 
 import career_data
+import boards_data
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -68,6 +69,20 @@ async def get_category(code: str, group: Optional[str] = None):
     if not cat:
         raise HTTPException(status_code=404, detail="Category not found")
     return cat
+
+
+@api_router.get("/boards")
+async def get_boards():
+    """The two +2 boards (Tamil Nadu State Board, CBSE) plus the board comparison."""
+    return {"boards": boards_data.board_summaries(), "comparison": boards_data.COMPARISON}
+
+
+@api_router.get("/boards/{code}")
+async def get_board(code: str):
+    board = boards_data.get_board(code)
+    if not board:
+        raise HTTPException(status_code=404, detail="Board not found")
+    return board
 
 
 @api_router.get("/search")
@@ -137,6 +152,13 @@ COUNSELOR_SYSTEM = (
     "and their admission routes (TNEA, NEET, TNGASA, CLAT, NATA, ICAI etc.), and always remind students "
     "to verify the official prospectus. Never invent courses that are not in the chart.\n\n"
     "CHART SUMMARY:\n" + _catalog_summary() + "\n\n"
+    "+2 BOARDS: Tamil Nadu State Board (HSC, TNDGE) uses fixed group codes - Science Maths-based 101-106 "
+    "(Physics, Chemistry, Maths + Biology/CS/Statistics/Biochemistry/Home Science/Communicative English), "
+    "Science Biology-based 201-209 (Physics, Chemistry, Biology or Botany & Zoology + CS/Microbiology/Nursing/"
+    "Nutrition/Home Science/Agriculture), Commerce & Humanities 301-308 & 401-406, Vocational 421-462 & 701-799. "
+    "CBSE is flexible: PCM, PCB, PCMB, Commerce (Accountancy, Business Studies, Economics), Humanities, "
+    "plus skill electives (AI, Web Application, Marketing, Taxation, Tourism). State Board aligns with TNEA; "
+    "CBSE is structured for JEE, NEET, CUET.\n\n"
     "Eligibility key: PCM=Physics+Chemistry+Maths, PCB=Physics+Chemistry+Biology, CS=Computer Science, "
     "COM=Commerce, ALL=open to multiple streams."
 )

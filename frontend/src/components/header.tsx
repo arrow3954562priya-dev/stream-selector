@@ -41,7 +41,7 @@ export function ScreenHeader({ title, subtitle, showBack = true, showHome = true
         )}
 
         <View style={styles.titleWrap}>
-          <Text testID="header-title" style={styles.title} numberOfLines={1}>
+          <Text testID="header-title" style={styles.title} numberOfLines={2}>
             {title}
           </Text>
           {subtitle ? (
@@ -89,6 +89,6 @@ const useStyles = makeStyles((c) => ({
     backgroundColor: c.surfaceSecondary,
   },
   titleWrap: { flex: 1, alignItems: "center", paddingHorizontal: spacing.sm },
-  title: { fontSize: 18, fontWeight: "700", color: c.onSurface },
+  title: { fontSize: 17, fontWeight: "700", color: c.onSurface, textAlign: "center" },
   subtitle: { fontSize: 12, color: c.muted, marginTop: 2 },
 }));

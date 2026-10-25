@@ -31,6 +31,8 @@ export default function RootLayout() {
                   <Stack.Screen name="(tabs)" />
                   <Stack.Screen name="category/[code]" />
                   <Stack.Screen name="course" />
+                  <Stack.Screen name="board/[code]" />
+                  <Stack.Screen name="stream" />
                   <Stack.Screen name="search" />
                   <Stack.Screen name="mobile-qr" />
                   <Stack.Screen name="guided" options={{ presentation: "modal" }} />

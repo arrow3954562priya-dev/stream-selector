@@ -53,6 +53,14 @@ options for that field are shown. All PDF data must be accommodated.
   QR code, one-tap URL copy button, and 3-step instructions for Android & iOS; accessible from both
   Home and Settings.
 
+- (2026-06) Second PDF "+2 Streams & Courses Guide" integrated: Home now starts with two major
+  divisions — **Tamil Nadu State Board** and **CBSE** (`boards_data.py`, `GET /api/boards`,
+  `GET /api/boards/{code}`). Board screen (`/board/[code]`) shows subject structure, authority,
+  streams grouped by section (Academic/Vocational, Science/Commerce/Humanities) with group codes,
+  CBSE skill electives, and State Board vs CBSE comparison. Stream screen (`/stream`) shows core
+  subjects + selectable 4th subject/elective that refines matching groups (comma `?group=PCM,CS`
+  union filter) → fields open → courses. Old group browse kept as secondary action.
+
 ## Backlog / Remaining
 - P1: Save/bookmark favourite courses; compare two courses side by side.
 - P2: Share a course/field; streaming AI replies (currently single-response).

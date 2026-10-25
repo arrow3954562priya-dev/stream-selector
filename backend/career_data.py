@@ -723,11 +723,13 @@ def course_groups(bg: str) -> list:
 
 def build_categories(group_code: str | None = None):
     """Return categories with per-course match info (optionally filtered by group)."""
+    # `group_code` may be a comma list (e.g. "PCM,CS") -> union of those groups.
+    codes = [g.strip().upper() for g in (group_code or "").split(",") if g.strip()]
     out = []
     for cat in CATEGORIES:
         courses = []
         for idx, c in enumerate(cat["courses"]):
-            matches = course_matches_group(group_code, c["bg"]) if group_code else True
+            matches = any(course_matches_group(g, c["bg"]) for g in codes) if codes else True
             if group_code and not matches:
                 continue
             courses.append({

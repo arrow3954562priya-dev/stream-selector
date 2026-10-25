@@ -1,0 +1,51 @@
+{
+  "summary": "Tested the new TN State Board / CBSE board+stream feature plus light regression. Backend: 42/42 pytest pass (14 new in test_boards_streams.py + 28 existing). /api/boards returns TN (4 streams) and CBSE (5 streams) + 3 comparison rows; /api/boards/TN|CBSE (case-insensitive) return streams with core_en/core_ta and options with groups; /api/boards/XYZ returns 404 'Board not found'. /api/categories?group=PCM,CS is the exact union of PCM and CS (271 courses vs PCM 268); single-group filter, /meta, /search, /courses/{id} unchanged. Frontend (375x667): home 'Choose your +2 board' section with board-card-TN/board-card-CBSE right under the hero -> /board/TN and /board/CBSE. Board screen: structure card, authority/website, streams grouped by section (Academic/Vocational; Science/Commerce/Humanities), all 9 stream-card-<code> testIDs present, CBSE skill electives note, board-comparison renders. Stream screen: core chips, option chips toggle select/deselect; selecting changes quick-map cards (PCM -> PCM+PCB for Biology, PCM+CS for CS) and the field counts (e.g. Medical D:2 -> D:9); deselect goes back to the default. stream-category-A -> /category/A?group=PCM%2CPCB -> course-card -> course detail with ask-vazhi-button. CBSE-PCMB (no options) shows PCM+PCB maps and 22 fields. Header back and home buttons work. Tamil toggle translates board cards, board and stream screens and the comparison. Dark mode renders correctly. Regression: guided flow (action-browse-group -> /guided with 5 groups), search ('nursing' gives 1 result, same as the API), and the Counselor tab loads. No console errors and no red screen. Found a few minor UX/data issues, listed below.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "boards_data.py (TN-COM-HUM, CBSE-HUM, TN-VOC options)", "issue": "ARTS courses are a strict subset of COM courses (ARTS only matches open tokens), so choosing ARTS-tagged options (History, Political Science, Ethics, Geography, Indian Culture in TN-COM-HUM; Engineering/Agriculture/Home Science in TN-VOC) leaves the field list unchanged. Only the quick-map card changes. Also, TN Humanities groups (401-406) are mapped to COM, which may show commerce-only courses (B.Com etc.) to pure Humanities students. TN-VOC 'Engineering & Technology' is mapped only to ARTS (no diploma/engineering link). This is a data/business-logic review item."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "StreamScreen invalid/unknown stream", "issue": "/stream?board=TN&code=BAD (or a board fetch error) shows an endless ActivityIndicator because the condition is `board.isLoading || !stream`. There is no error or not-found state and no retry. Reference: /app/frontend/app/stream.tsx:35", "testID": "stream-scroll", "priority": "LOW"},
+      {"component": "Stream option chips (long labels)", "issue": "optChip has minHeight 40 and no paddingVertical, so multi-line labels (TN-VOC 'Engineering & Technology (...)', 'Commercial & Business Operations (...)') wrap to 2-3 lines and touch the pill border. Add paddingVertical: 8. Chip height is 40 px, below the 44 px touch target. Reference: /app/frontend/app/stream.tsx:158-168", "testID": "stream-option-<i>", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Home - board cards", "issues": ["CBSE card uses white text on brandSecondary #E88165 (light) / #F09A81 (dark). Contrast is about 2.7:1 / 2.2:1, which fails WCAG AA for the 12px '5 streams →' meta text and the 17px name. Use a darker secondary or dark text.", "Home has no error/retry state when /api/boards fails: only a spinner while loading, then the section is empty."]},
+      {"screen": "Stream / course headers", "issues": ["Long titles are truncated in the header (e.g. 'Science – Mathematics Bas…', 'Architecture, Planning & D…'). Consider a smaller font or 2 lines."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_boards_streams.py",
+    "/app/test_reports/pytest/pytest_results.xml",
+    "/app/test_reports/screenshots/iter7_home.png",
+    "/app/test_reports/screenshots/iter7_board_tn.png",
+    "/app/test_reports/screenshots/iter7_stream_cs.png",
+    "/app/test_reports/screenshots/iter7_voc.png",
+    "/app/test_reports/screenshots/iter7_cbse_ta.png",
+    "/app/test_reports/screenshots/iter7_cbse_dark.png"
+  ],
+  "action_items": [
+    "stream.tsx: separate the loading state from not-found/error. Show a loadError + retry (or a 'stream not found' message) when board.isError or !stream after loading.",
+    "stream.tsx optChip: add paddingVertical: spacing.sm and minHeight 44 so long multi-line labels don't touch the border.",
+    "Home CBSE board card: improve text contrast on brandSecondary (dark text or a darker background), in both light and dark themes.",
+    "Review the boards_data group mapping: ARTS-only options don't change the results. Consider mapping TN Humanities (401-406) options to ARTS only rather than COM, and linking TN-VOC Engineering to the relevant (e.g. PCM/diploma-lateral) courses if that matches the PDF.",
+    "Optional: add an error/retry state for the board section on Home when /api/boards fails."
+  ],
+  "critical_code_review_comments": [
+    "Backend boards endpoints are clean: 404 with a proper message, case-insensitive lookup, no Mongo _id exposure, data in a separate module (boards_data.py, 260 lines).",
+    "build_categories correctly handles comma-separated groups as a union. The `if group_code and not matches` guard is fine, but group=',' gives codes=[] and matches=True, then the empty-string check passes. Harmless.",
+    "board/[code].tsx and stream.tsx use RN components, makeStyles, testIDs on every Pressable, and i18n via the _en/_ta helper. Good.",
+    "The core/option chips are keyed by label (`key={s}`). Duplicate labels within one stream would collide. Not an issue with the current data."
+  ],
+  "updated_files": ["/app/backend/tests/test_boards_streams.py"],
+  "success_rate": {"backend": "100% (42/42)", "frontend": "100% of requested flows (minor UX issues noted)"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Board/stream data is static in backend/boards_data.py. Stack screens keep earlier screens' headers in the DOM, so use '[data-testid=\"header-back-button\"]:visible' (or .first on :visible) or the click hits a hidden element. Run pytest with EXPO_PUBLIC_BACKEND_URL exported (test_boards_streams.py falls back to reading frontend/.env). React Query retries 404s 3 times, so /board/XYZ shows the retry UI only after about 7s.",
+  "rca_of_issue": ""
+}

@@ -6,7 +6,7 @@ import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-nati
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Icon } from "@/src/components/icon";
-import { useCategories, useMeta } from "@/src/api";
+import { useBoards, useCategories, useMeta } from "@/src/api";
 import { useT } from "@/src/i18n";
 import { usePrefs } from "@/src/prefs";
 import { makeStyles, radius, spacing, useTheme } from "@/src/theme";
@@ -21,6 +21,7 @@ export default function Home() {
   const { setLang } = usePrefs();
   const meta = useMeta();
   const cats = useCategories();
+  const boards = useBoards();
 
   return (
     <View style={styles.screen}>
@@ -79,18 +80,58 @@ export default function Home() {
           </View>
         </View>
 
-        {/* Primary actions */}
+        {/* Two major divisions: State Board & CBSE */}
+        <Text style={styles.sectionTitle}>{t("chooseBoard")}</Text>
+        <Text style={styles.sectionSub}>{t("chooseBoardSub")}</Text>
+        <View style={styles.boardRow}>
+          {(boards.data?.boards ?? []).map((b, i) => (
+            <Pressable
+              key={b.code}
+              testID={`board-card-${b.code}`}
+              style={[styles.boardCard, i === 0 ? styles.actionPrimary : styles.boardAlt]}
+              onPress={() => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                router.push(`/board/${b.code}`);
+              }}
+            >
+              <Icon
+                name={b.icon as any}
+                size={30}
+                color={i === 0 ? colors.onBrandPrimary : colors.onBrandTertiary}
+              />
+              <View>
+                <Text style={[styles.boardName, { color: i === 0 ? colors.onBrandPrimary : colors.onBrandTertiary }]}>
+                  {lang === "ta" ? b.name_ta : b.name_en}
+                </Text>
+                <Text style={[styles.boardMeta, { color: i === 0 ? colors.onBrandPrimary : colors.onBrandTertiary }]}>
+                  {b.stream_count} {t("streams")} →
+                </Text>
+              </View>
+            </Pressable>
+          ))}
+        </View>
+        {boards.isLoading ? <ActivityIndicator color={colors.brandPrimary} /> : null}
+        {boards.isError ? (
+          <View style={styles.errorBox}>
+            <Text style={styles.errorText}>{t("loadError")}</Text>
+            <Pressable testID="boards-retry" onPress={() => boards.refetch()} style={styles.retryBtn}>
+              <Text style={styles.retryText}>{t("retry")}</Text>
+            </Pressable>
+          </View>
+        ) : null}
+
+        {/* Secondary actions */}
         <View style={styles.actions}>
           <Pressable
             testID="action-browse-group"
-            style={[styles.actionCard, styles.actionPrimary]}
+            style={[styles.actionCard, styles.actionSecondary]}
             onPress={() => {
               Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
               router.push("/guided");
             }}
           >
-            <Icon name="account-group" size={26} color={colors.onBrandPrimary} />
-            <Text style={styles.actionPrimaryText}>{t("browseByGroup")}</Text>
+            <Icon name="account-group" size={26} color={colors.brandPrimary} />
+            <Text style={styles.actionSecondaryText}>{t("orBrowseGroup")}</Text>
           </Pressable>
           <Pressable
             testID="action-ai-counselor"
@@ -191,7 +232,7 @@ const CARD_GAP = spacing.md;
 
 const useStyles = makeStyles((c) => ({
   screen: { flex: 1, backgroundColor: c.surface },
-  hero: { height: 300, width: "100%", backgroundColor: c.surfaceSecondary },
+  hero: { height: 250, width: "100%", backgroundColor: c.surfaceSecondary },
   heroImg: { ...({ position: "absolute" } as const), width: "100%", height: "100%" },
   scrim: { position: "absolute", left: 0, right: 0, bottom: 0, top: 0 },
   heroContent: { flex: 1, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
@@ -266,6 +307,18 @@ const useStyles = makeStyles((c) => ({
   },
   mobileQrTitle: { fontSize: 14, fontWeight: "700", color: c.onSurface },
   mobileQrSub: { fontSize: 11, color: c.muted, marginTop: 2 },
+  sectionSub: { fontSize: 13, color: c.muted, paddingHorizontal: spacing.lg, marginTop: -spacing.sm, marginBottom: spacing.md },
+  boardRow: { flexDirection: "row", gap: CARD_GAP, paddingHorizontal: spacing.lg },
+  boardCard: {
+    flex: 1,
+    borderRadius: radius.lg,
+    padding: spacing.lg,
+    minHeight: 140,
+    justifyContent: "space-between",
+  },
+  boardAlt: { backgroundColor: c.brandTertiary, borderWidth: 1, borderColor: c.brandPrimary },
+  boardName: { fontSize: 17, fontWeight: "800", lineHeight: 22 },
+  boardMeta: { fontSize: 12, fontWeight: "700", marginTop: 4, opacity: 0.9 },
   actionCard: {
     flex: 1,
     borderRadius: radius.lg,
